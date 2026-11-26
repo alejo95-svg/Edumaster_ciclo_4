@@ -1,4 +1,6 @@
 # Edumaster — control de capacitaciones
+> Etapa anterior (ciclo 3, Java/Spring y MySQL): [Edumaster_ciclo_3](https://github.com/alejo95-svg/Edumaster_ciclo_3).
+
 
 Aplicación web del ciclo 4 de **Misión TIC 2022** para registrar y consultar capacitaciones de empleados. Proyecto en equipo:
 
