@@ -4,6 +4,8 @@ import Table from "react-bootstrap/Table";
 import Card from "react-bootstrap/Card";
 import CapacitacionTableRow from "./CapacitacionTableRow";
 
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:4000";
+
 export default class CapacitacionList extends Component {
   constructor(props) {
     super(props);
@@ -14,7 +16,7 @@ export default class CapacitacionList extends Component {
 
   componentDidMount() {
     axios
-      .get("http://localhost:4000/capacitacion/")
+      .get(API_URL + "/capacitacion/")
       .then((res) => {
         this.setState({
           capacitaciones: res.data,

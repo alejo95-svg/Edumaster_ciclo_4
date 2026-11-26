@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import Button from "react-bootstrap/Button";
 
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:4000";
+
 export default class CapacitacionTableRow extends Component {
   constructor(props) {
     super(props);
@@ -13,7 +15,7 @@ export default class CapacitacionTableRow extends Component {
     if (window.confirm("Deseas eliminar el registro?")) {
       axios
         .delete(
-          "http://localhost:4000/capacitacion/delete-capacitacion/" + this.props.obj._id
+          API_URL + "/capacitacion/delete-capacitacion/" + this.props.obj._id
         )
         .then((res) => {
           this.props.history.push("/capacitacion-list");

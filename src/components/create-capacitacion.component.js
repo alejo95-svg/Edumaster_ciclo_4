@@ -4,6 +4,8 @@ import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import axios from "axios";
 
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:4000";
+
 export default class CreateCapacitacion extends Component {
   constructor(props) { 
     super(props); 
@@ -61,7 +63,7 @@ export default class CreateCapacitacion extends Component {
     };
 
     axios
-      .post("http://localhost:4000/capacitacion/create-capacitacion", capacitacionObject)
+      .post(API_URL + "/capacitacion/create-capacitacion", capacitacionObject)
       .then((res) => {
         console.log(res.data);
         alert("Se realizo registro con exito!!!");

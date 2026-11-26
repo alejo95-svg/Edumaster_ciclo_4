@@ -4,6 +4,8 @@ import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import axios from "axios";
 
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:4000";
+
 export default class EditCapacitacion extends Component {
   constructor(props) {
     super(props);
@@ -30,7 +32,7 @@ export default class EditCapacitacion extends Component {
   componentDidMount() {
     axios
       .get(
-        "http://localhost:4000/capacitacion/edit-capacitacion/" +
+        API_URL + "/capacitacion/edit-capacitacion/" +
           this.props.match.params.id
       )
       .then((res) => {
@@ -85,7 +87,7 @@ export default class EditCapacitacion extends Component {
 
     axios
       .put(
-        "http://localhost:4000/capacitacion/update-capacitacion/" +
+        API_URL + "/capacitacion/update-capacitacion/" +
           this.props.match.params.id,
           capacitacionObject
       )
