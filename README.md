@@ -1,86 +1,103 @@
-<p align=center> 
-  <img src="https://misiontic2022.mintic.gov.co/mtv2/assets/assets/images/logo-mision.png" alt="Logo mision tic 2022" style= " width: 200px;">
-</p>
+# Edumaster — control de capacitaciones
 
-<h1 align=center style="font-size: 20px; font-weight: bold;"> 
-  Control de capacitaciones para empleados
-</h1>
-  
-<h3> 
-  Integrantes:
-</h3>
-  
-<ul>
-    <li>
-      Diaz Grajales Jose Nolberto
-    </li>
-    <li>
-      Gaitán Pardo Iván Alejandro
-    </li>
-    <li>
-      Realpe Jonathan
-    </li>
-    <li>
-      Silva Silva Yelsin
-    </li>
-   </ul>
+Aplicación web del ciclo 4 de **Misión TIC 2022** para registrar y consultar capacitaciones de empleados. Proyecto en equipo:
 
+- Diaz Grajales Jose Nolberto
+- Gaitán Pardo Iván Alejandro
+- Realpe Jonathan
+- Silva Silva Yelsin
 
-<h3>
-  Categoría:
-</h3>
+La idea es tener un registro digital (nombre de la persona, capacitación, duración y fecha) para poder mostrarlo cuando una empresa lo solicite, en lugar de buscar carpetas físicas.
 
-<ul>
-  <li>
-    Industria
-  </li>
-</ul>
+## Stack (el que usa este repositorio)
 
-<h3>
-  Descripción:
-</h3>
+- Frontend: JavaScript con React y React Bootstrap
+- Backend: Node.js con Express
+- Base de datos: MongoDB (Mongoose)
+- El frontend llama a la API con Axios
 
-<ul>
-  <p align=justify>
-     Debido a la exigencia de los clientes  en  la implementación de sistemas de gestión y del mismo gobierno en la implementación de            requerimientos legales, como lo son sistemas de gestión de salud y seguridad en el trabajo, implementación de programas de transparencia      y etíca empresarial así como el Sistema de Autocontrol y Gestión del Riesgo Integral de Lavado de Activos y Financiación del Terrorismo      SAGRILAFT, entre otros. Se encontró la necesidad  de tener una herramienta que permita gestionar y controlar las diversas capacitaciones      que debido a los anteriores requerimientos se les deben de impartir a los colaboradores de la empresa, con el objetivo que al momento        de que las diferentes partes interesadas, soliciten las evidencias objetivas de estas capacitaciones, las mismas puedan ser mostradas de      manera facíl y rápida por las organizaciones, estó porque se ha evidenciado que al no tener esta herramienta las empresas guardan los        registros de capacitación en las carpetas físicas de las hojas de vida, lo que hace más dificil obtener la información a tiempo.
-  </p>
-</ul>
+En el `package.json` de la raíz también aparecen librerías como `jsonwebtoken`, `passport`, `passport-jwt` y `bcryptjs`, pero **el código actual no las usa**: no hay inicio de sesión ni autenticación.
 
-<h3>
-  Objetivo estrategico:
-</h3>
+## Características
 
-<ul>
-  <p align=justify>
-     Diseñar un programa que permita guardar las información de capacitaciones que reciban los colaboradores de la empresa; (Nombre de la          capacitación recibida, nombre de la entidad que brindó la capacitación, duración de la capacitación, fecha de realización de la              capacitación, si es capacitación formal o informal) con el fin de poder presentarlas de mandera rápida al momento de ser requeridas por      las partes interesadas.
- </p>
-</ul>
+- Crear un registro de capacitación (id de usuario, nombres, apellidos, nombre de la capacitación, duración y fecha).
+- Listar todos los registros.
+- Editar un registro.
+- Eliminar un registro (con confirmación).
 
-<h3>
-  Publico objetivo:
-</h3>
+## Estructura
 
-<ul>
-  <p align=justify>
-      Empresas que carezcan de un método de gestión efectivo para la administración de las capacitaciones impartidas a sus colaboradores.
-  </p>
-</ul>
+```text
+Edumaster_ciclo_4/
+├── .env.example              # URL de la API para el frontend
+├── package.json              # Frontend (React)
+├── public/
+├── src/                      # Pantallas y componentes
+│   ├── App.js
+│   └── components/
+├── backend/
+│   ├── .env.example          # URI de MongoDB y puerto
+│   ├── index.js              # Servidor Express (puerto 4000)
+│   ├── database/db.js        # Configuración de conexión
+│   ├── models/Capacitaciones.js
+│   └── routes/capacitacion.route.js
+└── README.md
+```
 
-<h3>
-  Impacto esperado:
-</h3>
+## Instalación y ejecución
 
-<ul>
-  <p align=justify>
-      Mejora en la oportunidad de respuesta  ante las solicitudes de las partes interesadas al momento de requerir evidencias de las             capacitaciones impartidas al personal de las empresas.
-  </p>
-</ul>
+Hace falta Node.js, npm y una instancia de MongoDB (local o Atlas).
 
-<h3>
-  Diagrama de bloques:
-</h3>
+1. Clona el repositorio.
 
-<p align=center>
-  <img src="https://dsm01pap003files.storage.live.com/y4mtrbe_QtZZAX4XzpWiW6UVWixVmObuPmZhLLTkxKfrIyR4NXw3i7iMyoZZjo48f4oFs_5tHhmBgl7W750M1pN0P6gOCfsSL6FX9yHbfnWJfSRyINM0qp3QO2-6OfDhd78e-lKbB0GmomP9hJG5uWBxM76Lgbgyl1ID2OdHYj3vWAfmUmEh9XDHQxELC3YqtRw?encodeFailures=1&width=1866&height=195" alt="Logo mision tic 2022" style="width: 1000px;">
-  
-</p>
+2. Frontend — en la raíz del proyecto:
+
+   ```bash
+   cp .env.example .env
+   npm install
+   ```
+
+   El archivo `.env` trae `REACT_APP_API_URL=http://localhost:4000`. Cámbialo solo si el backend corre en otra URL.
+
+3. Backend:
+
+   ```bash
+   cd backend
+   cp .env.example .env
+   npm install
+   ```
+
+   Edita `backend/.env` y pon tu `MONGO_URI`. Para MongoDB local puedes dejar:
+
+   ```text
+   MONGO_URI=mongodb://127.0.0.1:27017/edumaster
+   PORT=4000
+   ```
+
+   Si usas Atlas, pega el URI de tu cluster **sin subir el archivo `.env`**.
+
+4. Arranca el backend (desde la carpeta `backend/` o desde la raíz, con `node backend/index.js`):
+
+   ```bash
+   cd backend
+   node index.js
+   ```
+
+   Deberías ver que conectó a MongoDB y al puerto 4000.
+
+5. En otra terminal, en la raíz del proyecto:
+
+   ```bash
+   npm start
+   ```
+
+   El frontend queda en `http://localhost:3000` (puerto por defecto de React).
+
+Este repositorio **no incluye un archivo SQL**: los datos se guardan en la colección `capacitaciones` de MongoDB. La primera vez que crees un registro, Mongoose crea la colección.
+
+## Notas (partes sin terminar o a tener en cuenta)
+
+- La pantalla de inicio («Certificados de empleados» / consultar por identificación) **no está conectada a la API**: el botón Consultar no busca registros.
+- El modelo no guarda la entidad que dictó la capacitación ni si fue formal o informal (eso estaba en el planteamiento original del proyecto).
+- No hay usuarios, roles ni inicio de sesión, aunque esas dependencias figuren en el `package.json` de la raíz.
+- El diagrama de bloques del README anterior apuntaba a un enlace de OneDrive que ya no funciona; no hay una copia de esa imagen en el repositorio, así que se omitió.
